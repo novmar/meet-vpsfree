@@ -72,6 +72,15 @@ in
   };
 
   services.nginx = {
+    # ponytail: CVE-2026-123633 (+123007, 123634, ...) fixed in 1.30.7, nixpkgs master f0a5d452dd.
+    # Drop once the pinned nixos-unstable has nginxStable >= 1.30.7.
+    package = pkgs.nginxStable.overrideAttrs (old: rec {
+      version = "1.30.7";
+      src = pkgs.fetchurl {
+        url = "https://nginx.org/download/nginx-${version}.tar.gz";
+        hash = "sha256-JWW1yDcFDpWPcPsPc8SOK8pFQq00n9NW9G+wxyYQvG4=";
+      };
+    });
     eventsConfig = "worker_connections 2048;";
     recommendedProxySettings = true;
 
