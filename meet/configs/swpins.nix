@@ -16,7 +16,7 @@ let
   };
 in {
   confctl.swpins.channels = {
-    nixos-unstable = { nixpkgs = nixpkgsBranch "nixos-unstable"; };
+    nixos-stable = { nixpkgs = nixpkgsBranch "nixos-26.11"; };
     vpsadminos-staging = { vpsadminos = vpsadminosBranch "staging"; };
   };
 }

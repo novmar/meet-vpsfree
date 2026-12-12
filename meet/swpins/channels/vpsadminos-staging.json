@@ -11,22 +11,22 @@
       "url": "https://github.com/vpsfreecz/vpsadminos"
     },
     "state": {
-      "rev": "e4f9a472dad4a438b32606541749d12393d029be",
-      "date": "2026-11-01T12:59:28+01:00"
+      "rev": "77862890714042bca134cc626385ac3b278d8d29",
+      "date": "2026-12-12T14:10:07+01:00"
     },
     "info": {
-      "rev": "e4f9a472dad4a438b32606541749d12393d029be",
-      "sha256": "1xmf77pxi4qh4r55lp4ksddxc3zaqzg0nx7bn957q4nkzr4mv0lm"
+      "rev": "77862890714042bca134cc626385ac3b278d8d29",
+      "sha256": "0pa16i0f2yw3hjdsrmibqbq2xnnmwwkhzydax6jyla96rn9zkzjf"
     },
     "fetcher": {
       "type": "git-rev",
       "options": {
-        "rev": "e4f9a472dad4a438b32606541749d12393d029be",
+        "rev": "77862890714042bca134cc626385ac3b278d8d29",
         "wrapped_fetcher": {
           "type": "zip",
           "options": {
-            "url": "https://github.com/vpsfreecz/vpsadminos/archive/e4f9a472dad4a438b32606541749d12393d029be.tar.gz",
-            "sha256": "1xmf77pxi4qh4r55lp4ksddxc3zaqzg0nx7bn957q4nkzr4mv0lm"
+            "url": "https://github.com/vpsfreecz/vpsadminos/archive/77862890714042bca134cc626385ac3b278d8d29.tar.gz",
+            "sha256": "0pa16i0f2yw3hjdsrmibqbq2xnnmwwkhzydax6jyla96rn9zkzjf"
           }
         }
       }

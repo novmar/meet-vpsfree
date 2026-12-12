@@ -2,9 +2,14 @@ meet.vpsfree.cz
 ===============
 Jitsi Meet on vpsFree NixOS containers, managed by [confctl](https://github.com/vpsfreecz/confctl) (`cd meet && nix-shell`).
 
+Channel: `nixos-stable` in `configs/swpins.nix` (currently `nixos-26.11`). On a NixOS release bump change
+the branch there, `confctl swpins channel update`, and check `environments/base.nix` still imports the
+`stable/` vpsAdminOS container module.
+
 - `environments/meet.nix` - master (prosody, jicofo, nginx), parametrized by domain
 - `environments/jvb.nix` - videobridge, parametrized by master domain
 - `environments/base.nix` - shared container base
+- `environments/turn.nix` - coturn, on jvb1 / test-jvb01
 
 Testing a new setup
 -------------------
