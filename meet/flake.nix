@@ -11,7 +11,9 @@
     # Must stay a flake input: confctl builds NixOS machines via its lib.nixosSystem
     "nixpkgs__nixos-stable".url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    vpsadminos = {
+    # Not "vpsadminos": confctl's own vpsadminos input would take that lock node name and
+    # confctl v3 records inputs-info by node name, i.e. the wrong revision
+    vpsadminosStaging = {
       url = "github:vpsfreecz/vpsadminos/staging";
       flake = false;
     };
@@ -28,7 +30,7 @@
         };
 
         "vpsadminos-staging" = {
-          vpsadminos = "vpsadminos";
+          vpsadminos = "vpsadminosStaging";
         };
 
         # confctl migrate swpins-to-flakes: END channels

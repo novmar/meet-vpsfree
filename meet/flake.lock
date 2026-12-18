@@ -167,7 +167,7 @@
         "confctl": "confctl",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs__nixos-stable": "nixpkgs__nixos-stable",
-        "vpsadminos": "vpsadminos_2"
+        "vpsadminosStaging": "vpsadminosStaging"
       }
     },
     "ruby-lxc": {
@@ -209,7 +209,7 @@
         "type": "github"
       }
     },
-    "vpsadminos_2": {
+    "vpsadminosStaging": {
       "flake": false,
       "locked": {
         "lastModified": 1797033335,
