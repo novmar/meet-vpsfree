@@ -1,10 +1,16 @@
 meet.vpsfree.cz
 ===============
-Jitsi Meet on vpsFree NixOS containers, managed by [confctl](https://github.com/vpsfreecz/confctl) (`cd meet && nix-shell`).
+Jitsi Meet on vpsFree NixOS containers, managed by [confctl](https://github.com/vpsfreecz/confctl) v3 as a flake:
+`cd meet && nix develop`, then `confctl ...`.
 
-Channel: `nixos-stable` in `configs/swpins.nix` (currently `nixos-26.11`). On a NixOS release bump change
-the branch there, `confctl swpins channel update`, and check `environments/base.nix` still imports the
-`stable/` vpsAdminOS container module.
+Pins live in `meet/flake.lock`. Machines use the channels `nixos-stable` (input `nixpkgs__nixos-stable`,
+currently `nixos-26.11`) and `vpsadminos-staging`; the root `nixpkgs` input only evaluates confctl itself.
+
+- update: `confctl inputs update --all` (or `confctl inputs channel update nixos-stable`), then build/test/deploy below
+- NixOS release bump: change the `nixpkgs__nixos-stable` URL in `flake.nix`; it must stay a flake input
+  (confctl uses its `lib.nixosSystem`). Check `environments/base.nix` still imports the `stable/`
+  vpsAdminOS container module.
+- confctl itself is the `confctl` input, pinned to a tag; v4 drops swpins and is a deliberate bump.
 
 - `environments/meet.nix` - master (prosody, jicofo, nginx), parametrized by domain
 - `environments/jvb.nix` - videobridge, parametrized by master domain

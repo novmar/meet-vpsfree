@@ -1,7 +1,7 @@
-{ config, pkgs, confData, ... }:
+{ config, pkgs, confData, inputs, ... }:
 {
   imports = [
-    <vpsadminos/os/lib/nixos-container/stable/vpsadminos.nix>
+    (inputs.vpsadminos + "/os/lib/nixos-container/stable/vpsadminos.nix")
   ];
 
   time.timeZone = "Europe/Prague";
