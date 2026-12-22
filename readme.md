@@ -34,11 +34,21 @@ Never deploy all machines at once, the pairs above would overwrite each other.
 Use `boot` + `--reboot` when the systemd version changes: a live `switch` re-executes
 PID1 and on cgroup v1 nodes the container hung (systemd 257 -> 262, Nov 2026).
 
+Testing a nixpkgs PR
+--------------------
+`meet/test-nixpkgs-pr.sh <PR number | nixpkgs flake ref>` builds the test pair from the PR's nixpkgs,
+drains jvb10/jvb11 and waits until they are empty, deploys the test pair (boot + reboot) and checks it:
+failed units, services, jicofo bridge, web, prosody errors new compared to production, and two-browser
+calls direct and through TURN (`meet/tests/call.py`, Playwright from nixpkgs). It always restores
+`flake.nix`/`flake.lock` and jvb10/jvb11 at the end. Logs in `/tmp/meet-pr-test-*`; exit code 0 = PASS.
+Runs for as long as jvb10/jvb11 stay busy (`WAIT_HOURS`, default 12). The test pair runs the PR head
+(nixpkgs master + PR, not 26.11), so uncached packages build from source and systemd may differ.
+
 DNS
 ---
     auth.meet.vpsfree.cz       CNAME  meet.vpsfree.cz        # ACME SAN, prosody XMPP cert for jvb
     auth.test-meet.vpsfree.cz  CNAME  test-meet.vpsfree.cz
-    turn.meet.vpsfree.cz       CNAME  jvb1.vpsfree.cz        # TURN (not deployed yet)
+    turn.meet.vpsfree.cz       CNAME  jvb1.vpsfree.cz        # TURN (coturn on jvb1)
     turn.test-meet.vpsfree.cz  CNAME  test-jvb01.vpsfree.cz
 
 TURN
